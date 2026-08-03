@@ -1,0 +1,104 @@
+---
+title: "WiiLink Regional Channels: Wii Room, Food Channel, and More"
+sidebarTitle: "WiiLink Channels"
+description: "WiiLink's regional channels bring Japan-exclusive Wii services worldwide. Includes Wii Room, Photo Prints Channel, Food Channel (Standard and Domino's), and Kirby TV."
+---
+
+WiiLink's regional channels are a collection of services that were originally exclusive to Japan on the Nintendo Wii. WiiLink has localized and revived these channels, making them available to international audiences for the first time. Whether you want to watch curated video content, order food, print photos from your Wii, or enjoy Kirby animated episodes, these channels bring a whole new dimension to your modded Wii experience.
+
+<CardGroup cols={2}>
+  <Card title="Wii Room" icon="tv">
+    A video-on-demand and entertainment hub, originally known as Wii no Ma in Japan. Available in nine languages for worldwide audiences.
+  </Card>
+  <Card title="Photo Prints Channel" icon="camera">
+    Order physical photo prints directly from your Wii photo library. Available in English and Japanese as the Digicam Print Channel.
+  </Card>
+  <Card title="Food Channel" icon="utensils">
+    Browse food delivery menus and place orders. Supports Standard and Domino's variants across USA, Europe, and Japan regions.
+  </Card>
+  <Card title="Kirby TV Channel" icon="star">
+    Stream episodes from the Kirby animated series right on your Wii. A single global variant is available for all users.
+  </Card>
+</CardGroup>
+
+## Wii Room (Wii no Ma)
+
+Wii Room — known as **Wii no Ma** (Wiiの間) in Japan — is a video-on-demand and entertainment channel originally launched in Japan in 2008. It featured curated video content ranging from short films and documentaries to comedy sketches and music, all streamed directly to the TV through the Wii. WiiLink has revived and fully localized Wii Room, offering it in eight translated languages alongside the original Japanese version.
+
+The English localization is the most feature-complete, with other languages receiving translated interface text. If you select the Russian variant, note that full functionality requires a Wii system menu in Russian — see [the Russian installation guide](https://wii.zazios.ru/rus_menu) for details.
+
+| Language | Installer ID |
+|---|---|
+| English | `wiiroom_en` |
+| Spanish | `wiiroom_es` |
+| French | `wiiroom_fr` |
+| Deutsch (German) | `wiiroom_de` |
+| Italiano (Italian) | `wiiroom_it` |
+| Nederlands (Dutch) | `wiiroom_du` |
+| Português (Portuguese) | `wiiroom_ptbr` |
+| Русский (Russian) | `wiiroom_ru` |
+| Japanese (original) | `wiinoma_jp` |
+
+<Note>
+  Only one Wii Room language variant can be active on your console at a time. Choose the language that best matches your Wii system menu language for the smoothest experience.
+</Note>
+
+## Photo Prints Channel (Digicam Print Channel)
+
+The **Photo Prints Channel** — called the **Digicam Print Channel** (デジカメプリントチャンネル) in Japan — was a unique service that let Wii owners order printed photographs directly from their Wii photo albums. Images stored on an SD card could be selected and sent for physical printing through an integrated ordering system.
+
+WiiLink has revived this channel in two variants:
+
+| Variant | Installer ID |
+|---|---|
+| Photo Prints Channel (English) | `digicam_en` |
+| Digicam Print Channel (Japanese) | `digicam_jp` |
+
+## Food Channel (Demae Channel)
+
+The **Food Channel** — originally the **Demae Channel** (出前チャンネル, meaning "delivery channel") in Japan — was a food delivery service integrated directly into the Wii. Users could browse restaurant menus and place delivery orders without leaving the couch. WiiLink has brought this channel back with both a standard multi-restaurant variant and a dedicated Domino's Pizza integration.
+
+### Standard Variant
+
+The standard Food Channel connects to WiiLink's food delivery backend and supports multiple regions:
+
+| Variant | Installer ID |
+|---|---|
+| Food Channel — Standard (USA, English) | `food_us` |
+| Food Channel — Standard (Europe, English) | `food_eu` |
+| Demae Channel — Standard (Japanese) | `demae_jp` |
+
+### Domino's Variant
+
+The **Food Channel (Domino's)** variant integrates directly with Domino's Pizza for real online ordering. It includes the **WiiLink Account Linker** app, which you use to register your console ID with WiiLink so your orders can be tracked and fulfilled.
+
+| Variant | Installer ID |
+|---|---|
+| Food Channel — Domino's (English) | `food_dominos` |
+
+<Warning>
+  Food Channel (Domino's) is only available in the **United States and Canada**. Attempting to use this variant outside those countries will not result in a functional ordering experience.
+</Warning>
+
+<Note>
+  To use Food Channel (Domino's), you must register your console ID with WiiLink via the **WiiLink Discord server**. The WiiLink Account Linker homebrew app (installed automatically by the patcher) walks you through this process.
+</Note>
+
+## Kirby TV Channel
+
+The **Kirby TV Channel** streams episodes from the Kirby animated series — *Hoshi no Kirby* (星のカービィ) — directly on your Wii. It was originally a Japan-exclusive channel but is now available globally through WiiLink with no region restrictions.
+
+| Variant | Installer ID |
+|---|---|
+| Kirby TV Channel (global) | `kirbytv` |
+
+<Tip>
+  Kirby TV Channel is one of the simplest channels to install — there is only one variant and no region or language choice required.
+</Tip>
+
+## Installation
+
+All WiiLink regional channels can be installed through either installation mode:
+
+- **Express Install** — Installs the full set of WiiLink regional channels (Wii Room, Photo Prints Channel, Food Channel, and Kirby TV Channel) in one guided flow. Language for Wii Room and Food Channel is selected during setup. See the [Express Install guide](/installation/express-install).
+- **Custom Install** — Allows you to hand-pick individual channel variants and language editions. See the [Custom Install guide](/installation/custom-install).

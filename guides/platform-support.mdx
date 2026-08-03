@@ -1,0 +1,76 @@
+---
+title: "Supported Platforms: Wii, vWii, and Dolphin"
+sidebarTitle: "Platform Support"
+description: "WiiLink Patcher supports Wii consoles, Wii U in vWii mode, and Dolphin emulator. Learn OS requirements for running the patcher and target platform differences."
+---
+
+WiiLink Patcher has two distinct layers of platform support. The first is the **host OS** — the computer you run the patcher on. The second is the **target platform** — the Wii, Wii U (vWii), or Dolphin emulator that will ultimately run the patched channels. Choosing the right combination ensures the patcher produces correctly configured WAD files and places them exactly where your installer expects them.
+
+<Tip>
+  During installation setup you will be asked to pick your target platform (Wii, vWii, or Dolphin). Choose carefully — this affects which WAD files are built and which homebrew tools are bundled with the output.
+</Tip>
+
+## Running the Patcher — Host OS
+
+The patcher is a self-contained .NET executable and runs on Windows, macOS, and Linux without requiring any runtime to be installed separately.
+
+| OS | Minimum Version | Supported Architectures |
+|----|----------------|------------------------|
+| Windows | 10 (Build 17763+) | x64, x86, ARM64 |
+| macOS | Any supported version | Intel (x64), Apple Silicon (arm64) |
+| Linux | Any modern distribution | x64, ARM64, ARM32 |
+
+### Console window requirements
+
+The patcher's interface uses colour and box-drawing characters that require an adequately sized terminal window:
+
+- **macOS** — the patcher automatically resizes the console to 120 × 30 characters on launch.
+- **Linux** — if the current terminal is smaller than 100 × 25, the patcher resizes it to 120 × 30 automatically.
+- **Windows 10 / 11** — the standard Windows Terminal or any modern console host works without changes.
+
+<Warning>
+  If you run the patcher on **Windows older than version 10**, a compatibility warning is displayed before the main menu. While the patcher may still function, it is not guaranteed to work and limited visual support is offered. For the best experience on an older Windows machine, set your console font to **Consolas at 16 pt** and set the console window and buffer size to **120 × 30**. Press **ESC** at the warning screen to quit, or any other key to continue at your own risk.
+</Warning>
+
+<Note>
+  On Macs with an **M1 chip or newer** (Apple Silicon), the patcher binary is compiled for x64 and requires **Rosetta** to run. Install Rosetta with the following command if it is not already present:
+
+  ```bash
+  /usr/sbin/softwareupdate --install-rosetta --agree-to-license
+  ```
+</Note>
+
+## Target Platforms
+
+During the install setup, you select which platform the patched channels will run on. The patcher adjusts its output accordingly.
+
+<Tabs>
+  <Tab title="Wii">
+    The standard Nintendo Wii console is the primary target. All WiiLink channels — including Wii Room, Photo Prints Channel, Food Channel, and the WiiConnect24 channels — are fully supported.
+
+    **WAD installation method:** WAD files are installed using **yawmME (YAWM ModMii Edition)**, which the patcher automatically downloads and places in the `apps/` folder on your SD card. Launch yawmME from the Homebrew Channel, navigate to the `WAD/` folder on your SD card, and install each WAD.
+
+    For a full walkthrough, see the [After Patching guide](/guides/after-patching).
+  </Tab>
+  <Tab title="vWii (Wii U)">
+    The Wii U includes a Wii backwards-compatibility mode called **vWii**. WiiLink channels work on vWii and the patcher fully supports it as a distinct target.
+
+    **EULA channel included automatically:** When you select vWii as your platform during Express Install, the patcher adds the **EULA channel** WAD to the output automatically. This channel is required on vWii for certain WiiLink services to function correctly.
+
+    **WAD installation method:** Identical to the standard Wii — install via **yawmME** from the Homebrew Channel. The `apps/` folder on your SD card will contain yawmME, downloaded automatically by the patcher.
+  </Tab>
+  <Tab title="Dolphin">
+    **Dolphin** is an open-source GameCube and Wii emulator. WiiLink channels can be installed into a Dolphin environment using WAD files.
+
+    **WAD installation method:** Dolphin has a built-in WAD installer. Once patching is complete:
+
+    1. Open Dolphin.
+    2. Go to **Tools → Install WAD...**.
+    3. Navigate to the `WiiLink/WAD/` folder (or the `WAD/` folder on your SD card if one was detected).
+    4. Select each WAD file to install it.
+
+    **AnyGlobe Changer compatibility:** When Dolphin is selected as the target platform, the patcher downloads **AnyGlobe Changer v1.0** (the older standalone version) instead of the Open Shop Channel release. The older version is used because it is more compatible with Dolphin's emulated Wii environment.
+
+    No yawmME or SD card setup is required for Dolphin installs — WADs go directly into Dolphin's NAND via the built-in installer.
+  </Tab>
+</Tabs>

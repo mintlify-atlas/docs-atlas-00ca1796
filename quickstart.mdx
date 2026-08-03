@@ -1,47 +1,91 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with WiiLink Patcher"
+sidebarTitle: "Quickstart"
+description: "Run WiiLink Patcher and install patched Wii channels on your console in four steps — from downloading to copying WADs to your SD card."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This guide walks you through the complete process of patching and installing discontinued Wii channels using WiiLink Patcher. By the end you will have a set of installable WAD files on your SD card and the yawmME WAD installer ready to go, so you can boot your Wii and start installing channels straight away.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+<Tip>
+  If this is your first time using WiiLink Patcher, choose **Express Install** when the main menu appears. It selects a recommended bundle of channels, asks a handful of setup questions, and handles everything else automatically — no experience needed.
+</Tip>
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Download the patcher">
+    Head to the [Download](/download) page or go directly to the [GitHub Releases page](https://github.com/WiiLink24/WiiLink24-Patcher/releases) and grab the executable for your operating system:
+
+    - **Windows:** `WiiLinkPatcher_Windows_v213.exe`
+    - **macOS Intel:** `WiiLinkPatcher_macOS-x64_v213`
+    - **macOS Apple Silicon:** `WiiLinkPatcher_macOS-ARM64_v213`
+    - **Linux x64:** `WiiLinkPatcher_Linux-x64_v213`
+    - **Linux ARM64:** `WiiLinkPatcher_Linux-ARM64_v213`
+
+    On macOS and Linux, make the file executable after downloading:
 
     ```bash
-    npm install your-package
+    chmod +x WiiLinkPatcher_Linux-x64_v213
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Run the patcher">
+    Launch the patcher from your terminal or, on Windows, by double-clicking the executable.
 
     ```bash
-    your-cli init
+    # Windows — PowerShell or Command Prompt
+    .\WiiLinkPatcher_Windows_v213.exe
+
+    # macOS / Linux
+    ./WiiLinkPatcher_Linux-x64_v213
     ```
+
+    When the patcher starts it performs two checks before showing the main menu:
+
+    1. **Server connectivity** — it contacts `https://patcher.wiilink24.com` to confirm the WiiLink patch server is reachable. If it cannot connect, it will display the error and exit.
+    2. **Update check** — it queries the GitHub API for the latest release. If a newer version is available it will offer to download and replace the current executable before continuing.
+
+    <Note>
+      On Macs with an **M1, M2, or M3** chip, Rosetta must be installed before the patcher will run. Install it with:
+      ```bash
+      /usr/sbin/softwareupdate --install-rosetta --agree-to-license
+      ```
+    </Note>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Choose an install mode">
+    The main menu presents three install modes:
 
-    ```bash
-    your-cli start
-    ```
+    | Mode | Description |
+    |---|---|
+    | **Express Install** *(Recommended)* | Installs a curated bundle of WiiLink and WiiConnect24 channels. Asks for your region, language, and target platform, then patches and downloads everything automatically. See the [Express Install guide](/installation/express-install). |
+    | **Custom Install** *(Advanced)* | Lets you hand-pick individual channels from the full WiiLink and WiiConnect24 catalogues. Ideal if you only want specific channels or are an experienced user. See the [Custom Install guide](/installation/custom-install). |
+    | **Install Extras** *(Optional)* | Provides optional add-on channels and homebrew utilities that are not part of the standard install bundles. |
+
+    Select your preferred mode by pressing the corresponding number key.
+  </Step>
+  <Step title="Insert your SD card and complete setup">
+    Before or during the patching process, insert your Wii SD card (or USB drive) into the computer. The patcher automatically detects removable drives and copies the finished WAD files and the `apps` folder — containing yawmME — to the correct locations on the drive the moment patching completes.
+
+    If no SD card is connected when patching finishes, all files are saved to a `WiiLink/` folder inside the directory where you ran the patcher. You can copy the `WAD` and `apps` sub-folders from there to the root of your SD card manually at any time.
+
+    The main menu also lets you re-detect or manually specify your SD card path using the **R** (auto-detect) and **M** (manual path) options, so you can connect the card after launch and have the patcher recognise it before copying begins.
+  </Step>
+  <Step title="Install WADs on your Wii">
+    With the SD card in your Wii, launch the Homebrew Channel and open **yawmME** (YAWM ModMii Edition) — it was placed in the `apps` folder on your SD card by the patcher. Use yawmME to install each WAD file from the `WAD` folder.
+
+    For a detailed walkthrough of the WAD installation process, follow the guide at [wiilink.ca/guide/wads](https://wiilink.ca/guide/wads).
+
+    Once installation is complete, your newly patched channels will appear on the Wii Menu and connect to the WiiLink service.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Debug Mode
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+If you run into problems — a failed download, a patching error, or unexpected behavior — run the patcher with the `--debug` flag to enable extended logging:
+
+```bash
+# Linux / macOS
+./WiiLinkPatcher_Linux-x64_v213 --debug
+
+# Windows
+.\WiiLinkPatcher_Windows_v213.exe --debug
+```
+
+Debug mode prints detailed information about every operation the patcher performs, including server requests, file operations, and patch steps. This output is invaluable when reporting an issue — include it when opening a bug report on the [GitHub Issues page](https://github.com/WiiLink24/WiiLink24-Patcher/issues) or when asking for help on the [WiiLink Discord server](https://discord.gg/wiilink).

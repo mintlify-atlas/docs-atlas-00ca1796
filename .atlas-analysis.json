@@ -1,0 +1,83 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "WiiLink Patcher",
+  "projectDescription": "A cross-platform CLI tool that patches and installs discontinued Nintendo Wii channels (WiiConnect24 and regional services) so they work again via the WiiLink revival service.",
+  "theme": "almond",
+  "primaryColor": "#5c64f4",
+  "lightColor": "#acb4fc",
+  "darkColor": "#ffffff",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "download",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Installation Modes",
+            "pages": [
+              "installation/express-install",
+              "installation/custom-install",
+              "installation/install-extras"
+            ]
+          },
+          {
+            "group": "Channels Reference",
+            "pages": [
+              "channels/wiilink-channels",
+              "channels/wiiconnect24-channels",
+              "channels/extra-channels"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/sd-card-setup",
+              "guides/platform-support",
+              "guides/language-support",
+              "guides/after-patching"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/building",
+              "development/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Express Install for one-click setup of all WiiLink services",
+    "Custom Install for granular per-channel selection",
+    "Install Extras for additional channels (Wii Speak, Today and Tomorrow Channel)",
+    "Automatic SD card / USB drive detection and file copying",
+    "Downloads YAWM ModMii Edition (yawmME) WAD installer alongside patched WADs",
+    "Support for Wii, vWii (Wii U), and Dolphin emulator targets",
+    "Multi-language interface with automatic system locale detection",
+    "Automatic update checking and in-place self-update",
+    "Cross-platform: Windows 10/11, macOS (Intel & Apple Silicon), Linux (x64 / ARM)",
+    "Debug mode via --debug flag for extended logging"
+  ],
+  "publicApiSurface": [
+    "--debug flag (enables extended logging)",
+    "Express Install (ExpressClass.WC24Setup)",
+    "Custom Install (CustomClass.CustomInstall_WiiLinkChannels_Setup)",
+    "Install Extras (ExtrasClass.systemChannelRestorer_Setup)",
+    "SD card auto-detect (SdClass.DetectRemovableDrive)",
+    "SD card manual select (SdClass.SDCardSelect)",
+    "Language selection (LanguageClass.LanguageMenu)",
+    "Server connectivity check (MainClass.CheckServer)",
+    "Update check (MainClass.CheckForUpdates)",
+    "Build scripts: build.sh / build.ps1 with -b / --build, -n / --nightly, -v / --version flags",
+    "Platform targets: win-x64, win-x86, win-arm64, osx-x64, osx-arm64, linux-x64, linux-arm64, linux-arm"
+  ]
+}

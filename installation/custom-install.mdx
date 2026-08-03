@@ -1,0 +1,117 @@
+---
+title: "Custom Install: Choose Individual Wii Channels"
+sidebarTitle: "Custom Install"
+description: "Custom Install lets you pick exactly which WiiLink regional and WiiConnect24 channels to patch and install. Use this for granular control over your channel selection."
+---
+
+Custom Install produces the same patched WAD files as Express Install, but puts you in full control of which channels are included. Instead of installing everything for a given region, you browse a combined list of every available WiiLink regional and WiiConnect24 channel — across all regions and language variants — and check off exactly the ones you want. This is the right choice if you only need a specific region's Forecast Channel, want the Japanese Wii no Ma alongside an English Nintendo Channel, or simply prefer to keep your install lean.
+
+<Tip>
+  If you want every channel for a single region installed in one go, [Express Install](/installation/express-install) is faster. Switch to Custom Install when you need to mix regions or skip channels you don't use.
+</Tip>
+
+## Installation Steps
+
+<Steps>
+  <Step title="Select Custom Install from the main menu">
+    Launch the WiiLink Patcher and press **2** at the main menu to enter Custom Install.
+  </Step>
+
+  <Step title="Select channels to install">
+    The patcher presents a combined paginated list of all available WiiLink regional and WiiConnect24 channels — up to **9 channels per page**. Use the following controls:
+
+    | Key | Action |
+    |-----|--------|
+    | Number key (`1`–`9`) | Toggle the corresponding channel on/off |
+    | `←` Left arrow | Go to the previous page |
+    | `→` Right arrow | Go to the next page |
+    | `Enter` | Confirm selection and continue |
+    | `Backspace` | Go back |
+    | `Escape` | Return to the main menu |
+
+    Each channel displays its current state — **Selected** (highlighted in green) or **Not selected** (shown in grey) — so you can see your choices at a glance. You must select at least one channel before pressing Enter to continue.
+
+    After confirming, a summary screen shows your full selection split into **WiiConnect24 Channels**, **Regional Channels**, and your chosen **Console Platform**, along with a confirmation prompt before patching begins.
+
+    <Note>
+      **Food Channel (Dominos)** is available for US and Canada users only. Selecting it also includes the Internet Channel for your region so you can track your order in-browser.
+    </Note>
+  </Step>
+
+  <Step title="Choose your platform">
+    Select the platform you are installing onto:
+
+    | Choice | Platform |
+    |--------|----------|
+    | 1 | **Wii** |
+    | 2 | **vWii (Wii U)** |
+    | 3 | **Dolphin Emulator** |
+
+    Choosing **vWii** automatically includes the EULA channel WAD alongside any WiiConnect24 channels you selected. Choosing **Dolphin** skips the SD card step and saves files locally for import through the Dolphin interface.
+  </Step>
+
+  <Step title="Insert your SD card">
+    The patcher detects any connected removable drive. Choose how to handle the output files:
+
+    - **Start with SD Card / USB Drive** — files are copied to the root of the detected drive automatically
+    - **Start without SD Card / USB Drive** — files are saved to a `WiiLink/` folder next to the patcher
+    - **Manually select SD Card / USB Drive path** — enter the drive letter or mount path yourself
+
+    Dolphin users skip this step entirely.
+  </Step>
+
+  <Step title="Patching runs automatically">
+    No further interaction is needed after the SD card step. The patcher downloads patch assets, processes each selected channel in order, and copies the finished WAD and apps folders to your SD card or the local `WiiLink/` folder. A live progress bar tracks each channel as it moves from **not started** → **in progress** → **done**.
+
+    When finished, the patcher shows a **Patching Completed!** screen with instructions for installing the WADs on your console using a WAD manager.
+  </Step>
+</Steps>
+
+## Available Channels
+
+<AccordionGroup>
+  <Accordion title="WiiLink Regional Channels">
+    These channels are WiiLink's translated and restored Japanese service channels. Each language or region variant is listed separately so you can choose exactly the version you want.
+
+    | Channel | Variant | Internal ID |
+    |---------|---------|-------------|
+    | Wii Room | English | `wiiroom_en` |
+    | Wii Room | Español (Spanish) | `wiiroom_es` |
+    | Wii Room | Français (French) | `wiiroom_fr` |
+    | Wii Room | Deutsch (German) | `wiiroom_de` |
+    | Wii Room | Italiano (Italian) | `wiiroom_it` |
+    | Wii Room | Nederlands (Dutch) | `wiiroom_du` |
+    | Wii Room | Português (Brazilian Portuguese) | `wiiroom_ptbr` |
+    | Wii Room | Русский (Russian) | `wiiroom_ru` |
+    | Wii no Ma | Japanese | `wiinoma_jp` |
+    | Photo Prints Channel | English | `digicam_en` |
+    | Digicam Print Channel | Japanese | `digicam_jp` |
+    | Food Channel (Standard) | USA — English | `food_us` |
+    | Food Channel (Standard) | Europe — English | `food_eu` |
+    | Demae Channel (Standard) | Japanese | `demae_jp` |
+    | Food Channel (Domino's) | English — US/Canada only | `food_dominos` |
+    | Kirby TV Channel | Region-free | `kirbytv` |
+  </Accordion>
+
+  <Accordion title="WiiConnect24 Channels">
+    These are the classic Nintendo WiiConnect24 online service channels, available in USA, Europe, and Japan variants. Mix and match regions as needed — for example, you can install the Forecast Channel for all three regions simultaneously.
+
+    | Channel | Region | Internal ID |
+    |---------|--------|-------------|
+    | Nintendo Channel | USA | `nc_us` |
+    | Nintendo Channel | Europe | `nc_eu` |
+    | Minna no Nintendo Channel | Japan | `mnnc_jp` |
+    | Forecast Channel | USA | `forecast_us` |
+    | Forecast Channel | Europe | `forecast_eu` |
+    | Forecast Channel | Japan | `forecast_jp` |
+    | News Channel | USA | `news_us` |
+    | News Channel | Europe | `news_eu` |
+    | News Channel | Japan | `news_jp` |
+    | Everybody Votes Channel | USA | `evc_us` |
+    | Everybody Votes Channel | Europe | `evc_eu` |
+    | Everybody Votes Channel | Japan | `evc_jp` |
+    | Check Mii Out Channel | USA | `cmoc_us` |
+    | Mii Contest Channel | Europe | `cmoc_eu` |
+    | Mii Contest Channel | Japan | `cmoc_jp` |
+  </Accordion>
+</AccordionGroup>
