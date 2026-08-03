@@ -124,7 +124,12 @@ For example, a `linux-x64` build lands at:
 bin/Release/net9.0-windows10.0.22621.0/linux-x64/publish/WiiLinkPatcher_Linux-x64
 ```
 
-The project is configured for **single-file, trimmed publish**, so the entire patcher — including its bundled `libWiiSharp.dll` dependency — is compiled into one self-contained executable with no runtime prerequisites on the target machine.
+The project is configured for **single-file, trimmed publish**, so the entire patcher is compiled into one self-contained executable with no runtime prerequisites on the target machine. Dependencies bundled at publish time include:
+
+- **libWiiSharp.dll** — bundled local reference for WAD manipulation
+- **Newtonsoft.Json** 13.0.3
+- **Spectre.Console** 0.47.0
+- **VCDiff** 4.0.1
 
 On Windows, the build scripts automatically open the output folder in Explorer. On Linux and macOS, they attempt to open the folder with `xdg-open` or `open` respectively.
 

@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting WiiLink Patcher Issues"
 sidebarTitle: "Troubleshooting"
-description: "Diagnose and fix common WiiLink Patcher problems including server connection failures, antivirus blocks, SD card detection issues, and WAD installation errors."
+description: "Diagnose and fix common WiiLink Patcher problems: connection failures, antivirus false positives, SD card detection issues, and WAD installation errors."
 ---
 
 When something goes wrong with WiiLink Patcher, the two best first steps are to run the patcher in debug mode to capture extended logs, and — if that does not resolve the problem — to open a report on the [GitHub Issues page](https://github.com/WiiLink24/WiiLink24-Patcher/issues). Most issues fall into a small set of known categories, all covered below.
@@ -12,7 +12,7 @@ Always try debug mode first before filing a bug report. The extra output often p
 
 ## Debug Mode
 
-Pass the `--debug` flag when launching the patcher to enable extended logging. In this mode the patcher prints every download URL, its local destination, and every external command it runs — giving you a full trace of what happened before an error.
+Pass the `--debug` flag when launching the patcher to enable extended logging. In this mode the patcher prints every file it downloads, including the source URL and the local destination path — giving you a detailed trace of what happened before an error.
 
 ```bash
 # Windows
@@ -64,7 +64,7 @@ Copy the terminal output in full when you open a GitHub issue; it contains all t
   </Accordion>
 
   <Accordion title="WAD folder already exists">
-    If a `wad/` folder from a previous patcher run is already present, the patcher will prompt you before proceeding.
+    If a `WiiLink/WAD` folder from a previous patcher run is already present in the current directory, the patcher will prompt you before proceeding.
 
     - **Delete** the existing folder to start a completely fresh download and patch cycle.
     - **Keep** the existing folder to reuse any WAD files that were already successfully downloaded, which can save time if a previous run was interrupted.
@@ -75,16 +75,15 @@ Copy the terminal output in full when you open a GitHub issue; it contains all t
   <Accordion title='"An error has occurred" error screen'>
     When a patcher operation fails, an error screen is displayed showing:
 
-    - **Task name** — the operation that was running when the error occurred.
-    - **Command** — the exact command or process that was invoked.
-    - **Message** — the error text returned by the system.
+    - **Task** — the operation that was running when the error occurred.
+    - **Command** or **Message** — either the internal command that was invoked, or the error text returned by the system (whichever is applicable to the failure).
     - **Exit code** — the non-zero exit code from the failed process.
 
     **To report this issue:**
 
     1. Run the patcher again with `--debug` and reproduce the error to capture the full log.
     2. Open a new issue at [https://github.com/WiiLink24/WiiLink24-Patcher/issues](https://github.com/WiiLink24/WiiLink24-Patcher/issues).
-    3. Include the **task name**, **command**, **message**, **exit code**, and the full debug log output.
+    3. Include the **task**, **command or message**, **exit code**, and the full debug log output.
 
     The more detail you provide, the faster the team can identify and fix the root cause.
   </Accordion>

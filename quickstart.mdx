@@ -1,7 +1,7 @@
 ---
-title: "Get Started with WiiLink Patcher"
+title: "Quickstart: Patch and Install WiiLink Channels in Minutes"
 sidebarTitle: "Quickstart"
-description: "Run WiiLink Patcher and install patched Wii channels on your console in four steps — from downloading to copying WADs to your SD card."
+description: "Run WiiLink Patcher and install patched Wii channels on your console in five steps — from downloading to copying WADs to your SD card."
 ---
 
 This guide walks you through the complete process of patching and installing discontinued Wii channels using WiiLink Patcher. By the end you will have a set of installable WAD files on your SD card and the yawmME WAD installer ready to go, so you can boot your Wii and start installing channels straight away.
@@ -37,10 +37,11 @@ This guide walks you through the complete process of patching and installing dis
     ./WiiLinkPatcher_Linux-x64_v213
     ```
 
-    When the patcher starts it performs two checks before showing the main menu:
+    When the patcher starts it performs three steps before showing the main menu:
 
-    1. **Server connectivity** — it contacts `https://patcher.wiilink24.com` to confirm the WiiLink patch server is reachable. If it cannot connect, it will display the error and exit.
-    2. **Update check** — it queries the GitHub API for the latest release. If a newer version is available it will offer to download and replace the current executable before continuing.
+    1. **Server connectivity** — it contacts `https://patcher.wiilink24.com` to confirm the WiiLink patch server is reachable. If it cannot connect, it displays the error and exits.
+    2. **Language detection** — it downloads the available language list and auto-detects your system locale. A prompt lets you confirm the detected language or choose a different one.
+    3. **Update check** — it queries the GitHub API for the latest release. If a newer version is available it offers to download and replace the current executable before continuing.
 
     <Note>
       On Macs with an **M1, M2, or M3** chip, Rosetta must be installed before the patcher will run. Install it with:

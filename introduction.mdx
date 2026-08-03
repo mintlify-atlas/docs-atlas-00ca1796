@@ -1,7 +1,7 @@
 ---
-title: "WiiLink Patcher: Revive Discontinued Wii Channels"
+title: "WiiLink Patcher: Revive Your Discontinued Wii Channels"
 sidebarTitle: "Introduction"
-description: "WiiLink Patcher patches discontinued WiiConnect24 and regional Wii channels so they work again via the WiiLink revival service on real hardware and emulators."
+description: "WiiLink Patcher revives discontinued WiiConnect24 channels via the WiiLink service. Runs on Windows, macOS, and Linux. Outputs installable WAD files."
 ---
 
 WiiLink Patcher is a cross-platform command-line tool that downloads, patches, and packages discontinued Nintendo Wii channels so they function again through the WiiLink revival service. Channels like Wii Room, Photo Prints Channel, and Food Channel were shut down years ago when Nintendo ended WiiConnect24 — WiiLink Patcher brings them back by applying binary patches to the original channel data and producing installable WAD files ready for your Wii, Wii U (vWii), or Dolphin emulator.
@@ -27,7 +27,7 @@ WiiLink Patcher relies on two open-source libraries to do its work. **libWiiShar
 
 The result of each patch operation is a signed `.wad` file — the standard Wii installable package format. The patcher also downloads **YAWM ModMii Edition (yawmME)**, a homebrew WAD installer, and places it alongside the generated WADs so everything you need is in one place. If an SD card or USB drive is already inserted when patching completes, the patcher copies all files directly to the correct locations on that drive automatically.
 
-On startup the patcher checks connectivity to `https://patcher.wiilink24.com`, verifies that it is running the latest available release via the GitHub API, and then presents the main menu.
+On startup the patcher checks connectivity to `https://patcher.wiilink24.com`, downloads the available language list and auto-detects your system locale (prompting you to confirm or change the language), then verifies that it is running the latest available release via the GitHub API before presenting the main menu.
 
 ## Supported Platforms
 

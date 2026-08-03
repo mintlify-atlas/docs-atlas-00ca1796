@@ -1,7 +1,7 @@
 ---
 title: "Custom Install: Choose Individual Wii Channels"
 sidebarTitle: "Custom Install"
-description: "Custom Install lets you pick exactly which WiiLink regional and WiiConnect24 channels to patch and install. Use this for granular control over your channel selection."
+description: "Custom Install lets you pick exactly which WiiLink and WiiConnect24 channels to patch. Ideal for mixing regions or skipping channels you don't need."
 ---
 
 Custom Install produces the same patched WAD files as Express Install, but puts you in full control of which channels are included. Instead of installing everything for a given region, you browse a combined list of every available WiiLink regional and WiiConnect24 channel — across all regions and language variants — and check off exactly the ones you want. This is the right choice if you only need a specific region's Forecast Channel, want the Japanese Wii no Ma alongside an English Nintendo Channel, or simply prefer to keep your install lean.
@@ -31,8 +31,6 @@ Custom Install produces the same patched WAD files as Express Install, but puts 
 
     Each channel displays its current state — **Selected** (highlighted in green) or **Not selected** (shown in grey) — so you can see your choices at a glance. You must select at least one channel before pressing Enter to continue.
 
-    After confirming, a summary screen shows your full selection split into **WiiConnect24 Channels**, **Regional Channels**, and your chosen **Console Platform**, along with a confirmation prompt before patching begins.
-
     <Note>
       **Food Channel (Dominos)** is available for US and Canada users only. Selecting it also includes the Internet Channel for your region so you can track your order in-browser.
     </Note>
@@ -47,7 +45,19 @@ Custom Install produces the same patched WAD files as Express Install, but puts 
     | 2 | **vWii (Wii U)** |
     | 3 | **Dolphin Emulator** |
 
-    Choosing **vWii** automatically includes the EULA channel WAD alongside any WiiConnect24 channels you selected. Choosing **Dolphin** skips the SD card step and saves files locally for import through the Dolphin interface.
+    Choosing **vWii** automatically includes the EULA channel WAD when one or more WiiConnect24 channels are selected. Choosing **Dolphin** skips the SD card step and saves files locally for import through the Dolphin interface.
+  </Step>
+
+  <Step title="Review and confirm your selection">
+    A summary screen displays all selected channels in three columns — **WiiConnect24 Channels**, **Regional Channels**, and **Console Platform** — before any patching begins. Review the list and choose:
+
+    - **Yes** — proceed to the SD card step and start patching
+    - **No, start over** — clears all selections and returns to the channel list
+    - **No, go back to Main Menu** — clears all selections and exits Custom Install
+
+    <Note>
+      If you chose **vWii** and selected at least one WiiConnect24 channel, the summary screen will note that the EULA channel will be included automatically.
+    </Note>
   </Step>
 
   <Step title="Insert your SD card">
